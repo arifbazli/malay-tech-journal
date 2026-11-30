@@ -63,35 +63,29 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedText> = {
     en: 'Lets AI coding agents find code by meaning and trace real call graphs without code leaving the machine: a CLI and MCP server on local Ollama embeddings and tree-sitter.',
     ms: 'Membolehkan coding agent mencari kod ikut makna dan menjejak call graph sebenar tanpa kod keluar dari mesin: CLI dan pelayan MCP atas embedding Ollama tempatan dan tree-sitter.',
   },
-  'rust-agentic-sandbox': {
-    en: 'Puts AI coding and security agents behind one deterministic gate: a Rust orchestrator sandboxes every proposed write and shell command, and a non-LLM verdict engine decides.',
-    ms: 'Meletakkan coding agent dan security agent di belakang satu gate deterministik: orkestrator Rust men-sandbox setiap write dan arahan shell, dan enjin keputusan bukan-LLM yang memutuskan.',
-  },
   'PenTest-AI-Agent-Swarm': {
     en: 'Multi-agent web pentesting confined to local test apps: agents hand off work through a Postgres blackboard and every request passes a code-enforced Safety Gateway.',
     ms: 'Pentest web multi-agent yang terhad kepada aplikasi ujian tempatan: agent menyerahkan kerja melalui blackboard Postgres dan setiap request melalui Safety Gateway yang dikuatkuasakan dalam kod.',
-  },
-  GuardAgent_PenTest_Guardrail: {
-    en: 'Checks that guardrails for Copilot CLI, Claude Code and custom agents block poisoned prompts, offline and in CI on every change, without executing anything.',
-    ms: 'Menguji sama ada guardrail untuk Copilot CLI, Claude Code dan agent custom menyekat prompt beracun, secara offline dan dalam CI pada setiap perubahan, tanpa melaksanakan apa-apa.',
-  },
-  'shift-left-cloud-sandbox': {
-    en: 'Practises shift-left cloud security without a real cloud account: AWS and Azure emulators where every terraform apply is gated by a tfsec scan with planted misconfigurations to catch.',
-    ms: 'Latihan shift-left cloud security tanpa akaun cloud sebenar: emulator AWS dan Azure di mana setiap terraform apply digate oleh imbasan tfsec, dengan misconfiguration sengaja untuk ditangkap.',
-  },
-  'deliverableqa-agent': {
-    en: 'Cuts hours of manual QA on long consulting deliverables: four Claude-on-Bedrock agents review consistency, brand, tone and structure in parallel and rank the findings.',
-    ms: 'Menjimatkan berjam-jam QA manual pada deliverable konsultasi yang panjang: empat agent Claude di Bedrock menyemak konsistensi, jenama, nada dan struktur secara selari dan menyusun dapatan.',
   },
   'malay-tech-journal': {
     en: 'This site: a bilingual cloud-security publication on Astro and Cloudflare Pages with PR quality gates, i18n SEO and auto-generated share images.',
     ms: 'Laman ini: penerbitan cloud security dwibahasa atas Astro dan Cloudflare Pages, dengan quality gate PR, SEO i18n dan imej perkongsian automatik.',
   },
-  'cyber-pujangga': {
-    en: 'A bilingual home for essays and poems: plain-Markdown content with build-time translation-pair validation, generated social images and Playwright smoke tests.',
-    ms: 'Rumah dwibahasa untuk esei dan puisi: kandungan Markdown biasa dengan validasi pasangan terjemahan semasa build, imej sosial automatik dan smoke test Playwright.',
-  },
 };
+
+/**
+ * Public repositories that stay off the Projects page. They remain on
+ * GitHub; remove a name here to show it again.
+ */
+export const HIDDEN_PROJECTS: readonly string[] = [
+  'cyber-pujangga',
+  'deliverableqa-agent',
+  'GuardAgent_PenTest_Guardrail',
+  'rust-agentic-sandbox',
+  'shift-left-cloud-sandbox',
+];
+
+const hidden = new Set(HIDDEN_PROJECTS.map((name) => name.toLowerCase()));
 
 /** Used only when the GitHub API is unreachable at build time. */
 export const FALLBACK_REPOSITORIES: GitHubRepository[] = Object.keys(PROJECT_HIGHLIGHTS).map(
@@ -118,7 +112,7 @@ function highlightFor(name: string): LocalizedText | undefined {
 
 /**
  * Turns raw repositories into display projects: drops forks, archived and
- * private repositories and the profile README repository, prefers curated
+ * private repositories, HIDDEN_PROJECTS and the profile README repository, prefers curated
  * outcome lines, lists featured projects in curated order, then the rest by
  * most recent push.
  */
@@ -130,6 +124,7 @@ export function buildProjects(
   const projects = repositories
     .filter((r) => !r.fork && !r.archived && !r.private)
     .filter((r) => r.name.toLowerCase() !== owner.toLowerCase())
+    .filter((r) => !hidden.has(r.name.toLowerCase()))
     .map((r): Project => {
       const highlight = highlightFor(r.name);
       return {
