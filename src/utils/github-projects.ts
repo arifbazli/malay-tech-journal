@@ -51,6 +51,10 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedText> = {
     en: 'Stops risky CI/CD pipeline changes and coding-agent actions before they merge: OPA policy-as-code rules tested on every PR, plus a fail-closed loop that auto-fixes and escalates.',
     ms: 'Menyekat perubahan pipeline CI/CD dan tindakan coding agent yang berisiko sebelum merge: peraturan OPA policy-as-code yang diuji pada setiap PR, serta loop fail-closed yang auto-fix dan escalate.',
   },
+  'rogue-agent-lab': {
+    en: 'Shows which defences actually stop rogue AI-agent attacks: a deliberately vulnerable chatbot and agent, attacked with 32 scored cases and retested after each control (32 of 32 attacks succeed unprotected, 0 once hardened).',
+    ms: 'Menunjukkan pertahanan mana yang betul-betul menyekat serangan AI agent: chatbot dan agent yang sengaja dibuat lemah, diserang dengan 32 kes berskor dan diuji semula selepas setiap kawalan (32 daripada 32 serangan berjaya tanpa perlindungan, 0 selepas diperkukuh).',
+  },
   'grounded-ai-guardrails': {
     en: 'Makes AI guardrail policies auditable: every vendor-backed value is tied to a quote on an official page and confirmed by a judge model from another family before it is used.',
     ms: 'Menjadikan polisi AI guardrail boleh diaudit: setiap nilai daripada vendor diikat pada petikan di halaman rasmi dan disahkan oleh model hakim dari keluarga lain sebelum digunakan.',
