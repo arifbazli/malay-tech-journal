@@ -70,4 +70,13 @@ describe('buildProjects', () => {
     const [project] = buildProjects([repository({ homepage: '  ' })], 'arifbazli', 'en');
     expect(project?.homepage).toBeUndefined();
   });
+
+  test('drops hidden projects, case-insensitively', () => {
+    const projects = buildProjects(
+      [repository({ name: 'Cyber-Pujangga' }), repository({ name: 'kept' })],
+      'arifbazli',
+      'en',
+    );
+    expect(projects.map((p) => p.name)).toEqual(['kept']);
+  });
 });
