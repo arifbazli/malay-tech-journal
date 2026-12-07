@@ -47,6 +47,10 @@ export interface Project {
  * object is the display order of featured projects.
  */
 export const PROJECT_HIGHLIGHTS: Record<string, LocalizedText> = {
+  'agent-warden': {
+    en: 'Puts AI coding agents (Claude Code, Copilot CLI, Pi) behind a deterministic Rust gate: every shell command and file write is parsed and policy-checked before it runs, re-verified after, and logged to a tamper-evident audit log. No LLM decides.',
+    ms: 'Meletakkan coding agent (Claude Code, Copilot CLI, Pi) di belakang gate Rust yang deterministik: setiap arahan shell dan penulisan fail dihurai dan disemak polisi sebelum dijalankan, disahkan semula selepas itu, dan direkod dalam audit log yang mengesan sebarang usikan. Tiada LLM yang membuat keputusan.',
+  },
   'AI-Agent-Guardrails-Hub': {
     en: 'Stops risky CI/CD pipeline changes and coding-agent actions before they merge: OPA policy-as-code rules tested on every PR, plus a fail-closed loop that auto-fixes and escalates.',
     ms: 'Menyekat perubahan pipeline CI/CD dan tindakan coding agent yang berisiko sebelum merge: peraturan OPA policy-as-code yang diuji pada setiap PR, serta loop fail-closed yang auto-fix dan escalate.',
