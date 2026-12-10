@@ -52,8 +52,8 @@ export const PROJECT_HIGHLIGHTS: Record<string, LocalizedText> = {
     ms: 'Meletakkan coding agent (Claude Code, Copilot CLI, Pi) di belakang gate Rust yang deterministik: setiap arahan shell dan penulisan fail dihurai dan disemak polisi sebelum dijalankan, disahkan semula selepas itu, dan direkod dalam audit log yang mengesan sebarang usikan. Tiada LLM yang membuat keputusan.',
   },
   'agent-pentest': {
-    en: 'Stops AI coding agents (pi, Copilot CLI, Claude Code) from running dangerous tool calls: every shell command is parsed into a bash AST and policy-checked before it runs, and tool output is scanned for prompt injection (held-out recall 0.96, zero false positives, 9 of 9 sandbox attacks stopped).',
-    ms: 'Menghalang coding agent (pi, Copilot CLI, Claude Code) daripada menjalankan tool call yang berbahaya: setiap arahan shell dihurai menjadi AST bash dan disemak polisi sebelum dijalankan, dan output tool diimbas untuk prompt injection (recall held-out 0.96, tiada false positive, 9 daripada 9 serangan sandbox disekat).',
+    en: 'Measures whether AI-agent guardrails actually hold: catches prompt injection hidden in tool output and files, then scores the guard on held-out attacks, 11 mutation fuzzers and a zero-egress sandbox with canary secrets (0.96 held-out recall, zero false positives, 9 of 9 sandbox attacks stopped).',
+    ms: 'Mengukur sama ada guardrail AI agent benar-benar berkesan: mengesan prompt injection yang tersembunyi dalam output tool dan fail, kemudian menilai guard dengan serangan held-out, 11 mutation fuzzer dan sandbox tanpa egress dengan rahsia canary (recall held-out 0.96, tiada false positive, 9 daripada 9 serangan sandbox disekat).',
   },
   'AI-Agent-Guardrails-Hub': {
     en: 'Stops risky CI/CD pipeline changes and coding-agent actions before they merge: OPA policy-as-code rules tested on every PR, plus a fail-closed loop that auto-fixes and escalates.',
